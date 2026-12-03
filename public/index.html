@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daily service usage and reliability dashboard">
+  <title>Service Overview · Ops Monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Ops Monitor</div>
+      <div class="snapshot"><span aria-hidden="true"></span>Historical snapshot</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>Service overview</h1>
+        <p id="scope">Loading service usage…</p>
+      </div>
+      <span id="data-window" class="data-window"></span>
+    </div>
+
+    <form class="filters" id="filters" aria-label="Dashboard filters">
+      <label for="service">Service
+        <select id="service" name="service"><option value="">All services</option></select>
+      </label>
+      <label for="from">Start date<input type="date" id="from" name="from" required></label>
+      <label for="to">End date<input type="date" id="to" name="to" required></label>
+      <label for="search" class="search-label">Search
+        <input type="search" id="search" name="q" placeholder="Service or region">
+      </label>
+      <div class="filter-actions">
+        <button type="submit" class="primary">Apply filters</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+    <p id="status" class="status" role="status" hidden></p>
+
+    <section class="metrics" aria-label="Usage metrics">
+      <article class="card metric">
+        <h2>Requests</h2>
+        <strong id="requests">—</strong>
+        <p id="requests-note">Across the selected period</p>
+      </article>
+      <article class="card metric rate-card">
+        <h2>Error rate</h2>
+        <strong id="error-rate">—</strong>
+        <p id="errors-note">Errors divided by requests</p>
+      </article>
+      <article class="card metric">
+        <h2>Recorded spend</h2>
+        <strong id="spend">—</strong>
+        <p id="spend-note">USD across the selected period</p>
+      </article>
+    </section>
+
+    <div class="analysis-grid">
+      <section class="card chart-panel" aria-labelledby="trends-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="trends-title">Daily error rate</h2>
+            <p>Errors divided by requests each day</p>
+          </div>
+          <span class="legend"><i aria-hidden="true"></i>Error rate</span>
+        </div>
+        <div id="plot" class="plot">
+          <canvas id="chart" role="img" aria-label="Daily error rate line chart. Use the Daily values control below to explore the data."></canvas>
+          <div id="chart-empty" class="chart-empty" hidden>No error rate to plot for this selection.</div>
+        </div>
+        <div class="chart-footer">
+          <span id="day-value"></span>
+          <details id="daily-values">
+            <summary>Daily values</summary>
+            <div class="daily-scroll">
+              <table class="daily-table">
+                <thead><tr><th scope="col">Date</th><th scope="col">Requests</th><th scope="col">Error rate</th></tr></thead>
+                <tbody id="daily-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <aside class="card signal-panel" aria-labelledby="signals-title">
+        <div class="section-heading"><div><h2 id="signals-title">Needs attention</h2><p>Latest 7 days vs. preceding 7 days</p></div></div>
+        <div id="signals" class="signals"></div>
+        <p id="signal-period" class="signal-period"></p>
+        <details class="signal-rule">
+          <summary>How flags work</summary>
+          <p>Flags increases of at least 0.20 percentage points. Each week needs a reading on all seven days and at least 1,000 requests.</p>
+        </details>
+      </aside>
+    </div>
+
+    <section class="card breakdown" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div><h2 id="services-title">Service breakdown</h2><p id="sort-description">Sorted by error rate</p></div>
+        <span class="table-count" id="table-count"></span>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Service breakdown table">
+        <table class="service-table">
+          <thead>
+            <tr>
+              <th scope="col" data-key="service"><button type="button" data-sort="service">Service</button></th>
+              <th scope="col" data-key="requests"><button type="button" data-sort="requests">Requests</button></th>
+              <th scope="col" data-key="errorRate" aria-sort="descending"><button type="button" data-sort="errorRate">Error rate</button></th>
+              <th scope="col" data-key="medianP95Ms"><button type="button" data-sort="medianP95Ms" title="Median of reported daily p95 latency readings">Median daily p95</button></th>
+              <th scope="col" data-key="spendUsd"><button type="button" data-sort="spendUsd">Recorded spend</button></th>
+            </tr>
+          </thead>
+          <tbody id="service-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <details>
+        <summary>Data notes</summary>
+        <p id="data-notes"></p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
