@@ -116,16 +116,19 @@ function render() {
 }
 
 function renderSignals() {
-  const { comparison, filters } = view;
+  const { comparison, filters, serviceSummary } = view;
   const { increases, recent, prior, comparableServices } = comparison;
   const signalList = $('signals');
-  $('signal-period').textContent = prior.from >= filters.from
-    ? `${date(recent.from)} – ${date(recent.to)} vs. ${date(prior.from)} – ${date(prior.to)}`
+  const hasTwoWeeks = prior.from >= filters.from;
+  const coverage = `${comparableServices} of ${countLabel(serviceSummary.length, 'service')}`;
+  const dates = `${date(recent.from)} – ${date(recent.to)} vs. ${date(prior.from)} – ${date(prior.to)}`;
+  $('signal-period').textContent = hasTwoWeeks
+    ? (increases.length ? `${dates} · ${coverage} checked` : dates)
     : '';
 
   if (!increases.length) {
-    const message = prior.from < filters.from ? 'Select at least 14 days to compare two weeks.'
-      : comparableServices ? 'No service crossed the increase threshold.'
+    const message = !hasTwoWeeks ? 'Select at least 14 days to compare two weeks.'
+      : comparableServices ? `No increase flagged across ${coverage}.`
       : 'There is too little data to compare these weeks.';
     signalList.replaceChildren(element('p', message, 'signal-empty'));
     return;

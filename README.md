@@ -2,6 +2,8 @@
 
 A daily operations dashboard for eight services over October 1–30, 2026. Start with the error-rate flag, then filter to the affected service to see the daily trend, traffic, and spend.
 
+[Open the public demo](https://ops-monitor-service-usage.classynashi2.chatgpt.site/)
+
 ## Run locally
 
 With Node.js 20 or later, run:
