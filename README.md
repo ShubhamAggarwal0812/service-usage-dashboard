@@ -10,7 +10,7 @@ With Node.js 20 or later, run:
 npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). There are no dependencies to install. Use `PORT=3001 npm start` if port 3000 is occupied. Run `npm test` for the data-handling and HTTP tests.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). There are no runtime dependencies to install. Use `PORT=3001 npm start` if port 3000 is occupied. Run `npm test` for the data-handling and HTTP tests.
 
 The default view shows 44,229,319 requests, a request-weighted error rate of 0.38%, and $16,713.25 in recorded spend. Search is the service to check first. Its error rate rose from 0.84% to 2.70% in the last full week, up 1.85 percentage points before rounding.
 
@@ -39,3 +39,7 @@ The server reads the committed [source dataset](https://hiring.safeai.global/dat
 ## One thing I’d change
 
 Use stable upstream service IDs and enforce one daily row per service and region at ingest. The October 19 conflict could then be sent to the source owner for correction before it ever reaches the dashboard.
+
+## Deployment build
+
+Run `npm ci` and `npm run build` to bundle the dashboard, dataset, and API into a single Worker module at `dist/server/index.js`. The Worker and the local server share the same API handler.
